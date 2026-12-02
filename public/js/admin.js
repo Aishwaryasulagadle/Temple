@@ -26,6 +26,8 @@ async function checkAuth() {
     } else {
       if (loginWrapper) loginWrapper.style.display = 'flex';
       if (adminLayout) adminLayout.style.display = 'none';
+      const form = document.getElementById('admin-login-form');
+      if (form) form.reset();
     }
   } catch (err) {
     console.error("Auth check error:", err);
@@ -51,6 +53,12 @@ function initLoginForm() {
       });
       const data = await res.json();
       if (data.success) {
+        const loggedUserEl = document.getElementById('admin-logged-in-user');
+        if (loggedUserEl) {
+          const displayUser = (data.user && (data.user.username || data.user.email)) || username || 'Administrator';
+          loggedUserEl.textContent = displayUser;
+          loggedUserEl.title = displayUser;
+        }
         checkAuth();
       } else {
         if (errorBox) {

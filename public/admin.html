@@ -29,14 +29,14 @@
       
       <div id="login-error" style="color: var(--admin-danger); font-size: 0.85rem; margin-bottom: 1rem; display: none;"></div>
 
-      <form id="admin-login-form">
+      <form id="admin-login-form" autocomplete="off">
         <div style="margin-bottom: 1.25rem; text-align: left;">
           <label class="adm-label">Admin Email / Username</label>
-          <input type="text" name="username" class="adm-input" value="omkartemplecontractions@gmail.com" required>
+          <input type="text" name="username" class="adm-input" placeholder="Enter admin email" autocomplete="off" readonly onfocus="this.removeAttribute('readonly');" onmousedown="this.removeAttribute('readonly');" required>
         </div>
         <div style="margin-bottom: 1.75rem; text-align: left;">
           <label class="adm-label">Password</label>
-          <input type="password" name="password" class="adm-input" value="pawar1991" required>
+          <input type="password" name="password" class="adm-input" placeholder="Enter password" autocomplete="new-password" readonly onfocus="this.removeAttribute('readonly');" onmousedown="this.removeAttribute('readonly');" required>
         </div>
         <button type="submit" class="btn btn-gold" style="width: 100%;">
           Secure Admin Login →
@@ -78,8 +78,8 @@
             <span style="display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #16a34a;"></span>
             Logged In
           </div>
-          <div style="font-size: 0.76rem; color: var(--admin-accent, var(--saffron)); font-family: var(--font-mono); font-weight: 600; line-height: 1.35; word-break: break-all; overflow-wrap: anywhere;" title="omkartemplecontractions@gmail.com">
-            omkartemplecontractions@gmail.com
+          <div id="admin-logged-in-user" style="font-size: 0.76rem; color: var(--admin-accent, var(--saffron)); font-family: var(--font-mono); font-weight: 600; line-height: 1.35; word-break: break-all; overflow-wrap: anywhere;">
+            Administrator
           </div>
         </div>
         <a href="/" target="_blank" class="sidebar-btn" style="margin-bottom: 0.5rem;">

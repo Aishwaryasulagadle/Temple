@@ -9,9 +9,11 @@ export default function AdminPage() {
   const [activeTab, setActiveTab] = useState<'dashboard' | 'temples' | 'enquiries'>('dashboard');
   
   // Login form state
-  const [loginEmail, setLoginEmail] = useState('omkartemplecontractions@gmail.com');
-  const [loginPassword, setLoginPassword] = useState('pawar1991');
+  const [loginEmail, setLoginEmail] = useState('');
+  const [loginPassword, setLoginPassword] = useState('');
   const [loginError, setLoginError] = useState('');
+  const [emailLocked, setEmailLocked] = useState(true);
+  const [passLocked, setPassLocked] = useState(true);
 
   const [temples, setTemples] = useState<Temple[]>([]);
   const [enquiries, setEnquiries] = useState<Enquiry[]>([]);
@@ -95,6 +97,10 @@ export default function AdminPage() {
 
   const handleLogout = () => {
     setIsAuthenticated(false);
+    setLoginEmail('');
+    setLoginPassword('');
+    setEmailLocked(true);
+    setPassLocked(true);
     showToast('Logged out successfully');
   };
 
@@ -378,7 +384,7 @@ export default function AdminPage() {
             </div>
           )}
 
-          <form onSubmit={handleLogin} style={{ textAlign: 'left' }}>
+          <form onSubmit={handleLogin} autoComplete="off" style={{ textAlign: 'left' }}>
             <div style={{ marginBottom: '1.25rem' }}>
               <label
                 style={{
@@ -396,7 +402,13 @@ export default function AdminPage() {
               </label>
               <input
                 type="email"
+                name="admin_portal_identifier"
                 required
+                autoComplete="off"
+                readOnly={emailLocked}
+                onFocus={() => setEmailLocked(false)}
+                onMouseDown={() => setEmailLocked(false)}
+                placeholder="Enter admin email"
                 value={loginEmail}
                 onChange={(e) => setLoginEmail(e.target.value)}
                 style={{
@@ -430,7 +442,13 @@ export default function AdminPage() {
               </label>
               <input
                 type="password"
+                name="admin_portal_secret"
                 required
+                autoComplete="new-password"
+                readOnly={passLocked}
+                onFocus={() => setPassLocked(false)}
+                onMouseDown={() => setPassLocked(false)}
+                placeholder="Enter password"
                 value={loginPassword}
                 onChange={(e) => setLoginPassword(e.target.value)}
                 style={{
@@ -656,9 +674,9 @@ export default function AdminPage() {
                 wordBreak: 'break-all',
                 overflowWrap: 'anywhere'
               }}
-              title={loginEmail || 'omkartemplecontractions@gmail.com'}
+              title={loginEmail || 'Administrator'}
             >
-              {loginEmail || 'omkartemplecontractions@gmail.com'}
+              {loginEmail || 'Administrator'}
             </div>
           </div>
           <Link

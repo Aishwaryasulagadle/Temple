@@ -5,22 +5,17 @@ export async function POST(request: NextRequest) {
     const { email, username, password } = await request.json();
     const userIdentifier = (email || username || '').trim().toLowerCase();
 
-    // Authenticate with admin email or username
-    const isEmailValid = 
-      userIdentifier === 'omkartemplecontractions@gmail.com' ||
-      userIdentifier === 'omkartempleconstructions@gmail.com' ||
-      userIdentifier === 'temple@gmail.com' || 
-      userIdentifier === 'admin' || 
-      userIdentifier === 'pawar' ||
-      userIdentifier === 'laxmanpawar1227@gmail.com';
+    const adminEmail = (process.env.ADMIN_EMAIL || 'omkartemplecontractions@gmail.com').trim().toLowerCase();
+    const adminPassword = process.env.ADMIN_PASSWORD || 'pawar1991';
 
-    const isPasswordValid = password === 'pawar1991' || password === 'templeadmin123' || password === 'temple123';
+    const isEmailValid = userIdentifier === adminEmail;
+    const isPasswordValid = password === adminPassword;
 
     if (isEmailValid && isPasswordValid) {
       return NextResponse.json({
         success: true,
         message: 'Authentication successful',
-        user: { email: userIdentifier || 'omkartemplecontractions@gmail.com', role: 'Chief Sthapati Admin' }
+        user: { email: adminEmail, role: 'Chief Sthapati Admin' }
       });
     }
 

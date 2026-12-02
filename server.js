@@ -1,7 +1,28 @@
 const express = require('express');
+const fs = require('fs');
 const path = require('path');
 const cors = require('cors');
 const { readDb, writeDb } = require('./database');
+
+// Load .env.local / .env variables if not already set
+for (const envFile of ['.env.local', '.env']) {
+  const envPath = path.join(__dirname, envFile);
+  if (fs.existsSync(envPath)) {
+    const lines = fs.readFileSync(envPath, 'utf8').split(/\r?\n/);
+    for (const line of lines) {
+      const trimmed = line.trim();
+      if (!trimmed || trimmed.startsWith('#')) continue;
+      const eqIdx = trimmed.indexOf('=');
+      if (eqIdx > 0) {
+        const key = trimmed.slice(0, eqIdx).trim();
+        const val = trimmed.slice(eqIdx + 1).trim();
+        if (!process.env[key]) {
+          process.env[key] = val;
+        }
+      }
+    }
+  }
+}
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -112,18 +133,15 @@ let adminSessionActive = false;
 app.post('/api/admin/login', (req, res) => {
   const { username, email, password } = req.body;
   const identifier = (username || email || '').trim().toLowerCase();
-  const isUserValid = 
-    identifier === 'omkartemplecontractions@gmail.com' ||
-    identifier === 'omkartempleconstructions@gmail.com' ||
-    identifier === 'admin' || 
-    identifier === 'temple@gmail.com' || 
-    identifier === 'pawar' || 
-    identifier === 'laxmanpawar1227@gmail.com';
-  const isPassValid = password === 'pawar1991' || password === 'templeadmin123' || password === 'temple123';
+  const adminEmail = (process.env.ADMIN_EMAIL || 'omkartemplecontractions@gmail.com').trim().toLowerCase();
+  const adminPassword = process.env.ADMIN_PASSWORD || 'pawar1991';
+
+  const isUserValid = identifier === adminEmail;
+  const isPassValid = password === adminPassword;
 
   if (isUserValid && isPassValid) {
     adminSessionActive = true;
-    return res.json({ success: true, message: 'Authentication successful', user: { username: identifier, role: 'Chief Sthapati Admin' } });
+    return res.json({ success: true, message: 'Authentication successful', user: { username: adminEmail, role: 'Chief Sthapati Admin' } });
   }
   return res.status(401).json({ success: false, message: 'Invalid credentials. Please enter the correct admin password.' });
 });
